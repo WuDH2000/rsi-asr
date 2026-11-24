@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rsi-asr"
+version = "0.1.0"
+description = "Recursive self-improvement of ASR models from unlabelled speech and a domain dictionary"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4,<2.11",  # torch 2.11 gives NaN gradients in bf16 Qwen3-ASR fine-tuning
+    "transformers>=4.57",
+    "accelerate",
+    "qwen-asr",
+    "librosa",
+    "soundfile",
+    "numpy",
+    "jiwer>=3.0",
+    "rapidfuzz>=3.0",
+    "phonemizer>=3.2",
+    "espeakng-loader",
+    "wordfreq>=3.0",
+    "safetensors",
+    "huggingface_hub",
+    "pyyaml",
+]
+
+[project.optional-dependencies]
+data = ["pyarrow"]
+dev = ["pytest"]
+
+[project.scripts]
+rsi-asr = "rsi_asr.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["rsi_asr*"]

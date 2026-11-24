@@ -1,0 +1,22 @@
+# RSI-ASR on ATCOSIM with knoveleng/polyglot-lion-1.7b (settings of the paper).
+output_dir: exp/atcosim/polyglot-lion-1.7b
+num_gpus: 4                     # effective batch = 4 x learn.batch_size_per_gpu = 32
+
+model:
+  backend: qwen
+  path: knoveleng/polyglot-lion-1.7b
+
+data:
+  pool: data/atcosim/pool.jsonl
+  dictionary: data/atcosim/dictionary.txt
+  test: data/atcosim/test.jsonl    # monitoring only; remove to run without references
+  normalizer: atc
+
+loop:
+  max_rounds: 15
+  sample_size: 7000
+  stop_rho: 0.02
+
+learn:
+  learning_rate: 2.0e-5
+  batch_size_per_gpu: 8

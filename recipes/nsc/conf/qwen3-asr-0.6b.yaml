@@ -1,0 +1,22 @@
+# RSI-ASR on Singapore English (NSC Part 2) with Qwen/Qwen3-ASR-0.6B (settings of the paper).
+output_dir: exp/nsc/qwen3-asr-0.6b
+num_gpus: 4                     # effective batch = 4 x learn.batch_size_per_gpu = 32
+
+model:
+  backend: qwen
+  path: Qwen/Qwen3-ASR-0.6B
+
+data:
+  pool: data/nsc/pool.jsonl
+  dictionary: data/nsc/dictionary.txt
+  test: data/nsc/test.jsonl    # monitoring only; remove to run without references
+  normalizer: number
+
+loop:
+  max_rounds: 15
+  sample_size: 100000
+  stop_rho: 0.02
+
+learn:
+  learning_rate: 2.0e-5
+  batch_size_per_gpu: 8
